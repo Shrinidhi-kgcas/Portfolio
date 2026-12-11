@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Shrinidhi G — Computer Science postgraduate, developer, and technology enthusiast.">
+  <title>Shrinidhi G | Portfolio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+    :root{--bg:#080d19;--panel:#101a2b;--panel2:#142238;--text:#edf3ff;--muted:#a6b3c8;--accent:#70e1d1;--accent2:#9b8cff;--line:rgba(255,255,255,.1)}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    .ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 15% 10%,rgba(112,225,209,.13),transparent 35%),radial-gradient(ellipse at 90% 35%,rgba(155,140,255,.13),transparent 34%)}
+    .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    header{position:sticky;top:0;z-index:10;background:rgba(8,13,25,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+    nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+    .brand{font-family:Manrope,sans-serif;font-weight:800;letter-spacing:-1px;font-size:1.2rem}
+    .brand span{color:var(--accent)}
+    .navlinks{display:flex;gap:28px;align-items:center;color:var(--muted);font-size:.92rem}
+    .navlinks a:hover{color:var(--accent)}
+    .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 19px;border-radius:12px;background:var(--accent);color:#07151a;font-weight:700;border:1px solid transparent;transition:.2s}
+    .nav-cta:hover,.btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(112,225,209,.18)}
+    .menu{display:none;background:none;border:1px solid var(--line);color:white;border-radius:9px;padding:8px 11px;font-size:1.1rem}
+    section{padding:94px 0;scroll-margin-top:76px}
+    .hero{min-height:calc(100vh - 76px);display:grid;grid-template-columns:1.25fr .75fr;gap:55px;align-items:center;padding-top:70px}
+    .eyebrow{color:var(--accent);font-size:.82rem;text-transform:uppercase;letter-spacing:2.5px;font-weight:700;display:flex;align-items:center;gap:10px}
+    .eyebrow:before{content:"";width:28px;height:1px;background:var(--accent)}
+    h1,h2,h3{font-family:Manrope,sans-serif;line-height:1.15}
+    h1{font-size:clamp(3rem,7vw,5.6rem);letter-spacing:-4px;margin:22px 0}
+    h1 span{background:linear-gradient(100deg,var(--accent),#a6a0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{font-size:1.13rem;color:var(--muted);max-width:610px}
+    .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+    .btn-outline{background:transparent;color:var(--text);border-color:var(--line)}
+    .btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+    .hero-meta{display:flex;gap:24px;flex-wrap:wrap;margin-top:38px;color:var(--muted);font-size:.9rem}
+    .hero-meta span{display:flex;gap:8px;align-items:center}
+    .hero-card{position:relative;background:linear-gradient(145deg,rgba(20,34,56,.95),rgba(13,23,39,.9));border:1px solid var(--line);border-radius:28px;padding:30px;min-height:390px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 25px 80px rgba(0,0,0,.25)}
+    .orb{position:absolute;width:210px;height:210px;border-radius:50%;background:linear-gradient(135deg,rgba(112,225,209,.9),rgba(155,140,255,.8));filter:blur(.2px);right:35px;top:55px;opacity:.9}
+    .orb:after{content:"";position:absolute;inset:15px;border-radius:50%;background:var(--panel)}
+    .monogram{position:relative;z-index:1;margin:auto;font-family:Manrope;font-weight:800;font-size:5.3rem;letter-spacing:-8px;color:var(--text)}
+    .card-bottom{position:relative;z-index:2}
+    .card-bottom small{color:var(--accent);letter-spacing:2px;text-transform:uppercase}
+    .card-bottom h3{font-size:1.55rem;margin:7px 0}
+    .card-bottom p{color:var(--muted);font-size:.92rem}
+    .section-head{max-width:650px;margin-bottom:38px}
+    .section-head h2{font-size:clamp(2rem,4vw,3rem);letter-spacing:-1.5px;margin:14px 0}
+    .section-head p{color:var(--muted)}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+    .glass,.info-card,.project-card,.edu-card{background:rgba(16,26,43,.82);border:1px solid var(--line);border-radius:20px;padding:27px}
+    .glass p{color:var(--muted)}
+    .quick-facts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .fact{padding:20px;background:var(--panel2);border-radius:15px}
+    .fact strong{display:block;font-family:Manrope;font-size:1.45rem;color:var(--accent)}
+    .fact span{font-size:.84rem;color:var(--muted)}
+    .timeline{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .edu-card{position:relative;padding-left:27px}
+    .edu-card:before{content:"";position:absolute;left:0;top:28px;width:3px;height:45px;background:linear-gradient(var(--accent),var(--accent2));border-radius:4px}
+    .edu-card .type{font-size:.75rem;text-transform:uppercase;letter-spacing:1.7px;color:var(--accent);font-weight:700}
+    .edu-card h3{font-size:1.12rem;margin:9px 0}
+    .edu-card p{color:var(--muted);font-size:.93rem}
+    .cert-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+    .cert{display:flex;gap:15px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);padding:20px;border-radius:16px}
+    .cert-icon{width:42px;height:42px;flex:0 0 42px;border-radius:12px;display:grid;place-items:center;background:rgba(112,225,209,.12);color:var(--accent);font-size:1.2rem}
+    .cert h3{font-size:1rem;margin:1px 0 5px}
+    .cert p{font-size:.87rem;color:var(--muted)}
+    .project-card{display:grid;grid-template-columns:1fr auto;gap:25px;align-items:center;background:linear-gradient(120deg,rgba(20,34,56,.98),rgba(16,26,43,.9))}
+    .project-card h3{font-size:1.45rem;margin:10px 0}
+    .project-card p{color:var(--muted);max-width:760px}
+    .project-mark{width:90px;height:90px;border-radius:24px;display:grid;place-items:center;font-size:2rem;color:var(--accent);background:rgba(112,225,209,.1);border:1px solid rgba(112,225,209,.2)}
+    .skills-layout{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+    .skill-group h3{font-size:1.1rem;margin-bottom:18px}
+    .chips{display:flex;flex-wrap:wrap;gap:10px}
+    .chip{padding:9px 14px;border:1px solid var(--line);background:var(--panel2);border-radius:999px;color:#dce7f7;font-size:.9rem}
+    .contact-box{padding:42px;border-radius:25px;border:1px solid rgba(112,225,209,.25);background:linear-gradient(120deg,rgba(112,225,209,.09),rgba(155,140,255,.1));display:flex;justify-content:space-between;gap:30px;align-items:center}
+    .contact-box h2{font-size:clamp(2rem,4vw,2.8rem);letter-spacing:-1px;margin:12px 0}
+    .contact-box p{color:var(--muted);max-width:600px}
+    .contact-links{display:flex;flex-direction:column;gap:12px;min-width:240px}
+    .contact-links a{padding:12px 15px;border:1px solid var(--line);border-radius:12px;background:rgba(8,13,25,.35);font-size:.9rem;overflow-wrap:anywhere}
+    .contact-links a:hover{border-color:var(--accent);color:var(--accent)}
+    footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:.85rem}
+    footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    @media(max-width:800px){.hero{grid-template-columns:1fr;gap:35px;padding-top:55px}.hero-card{min-height:330px}.orb{width:170px;height:170px}.monogram{font-size:4.5rem}.about-grid,.timeline,.skills-layout{grid-template-columns:1fr}.contact-box{align-items:flex-start;flex-direction:column}.contact-links{width:100%}}
+    @media(max-width:620px){.wrap{width:min(100% - 30px,1120px)}section{padding:70px 0}.navlinks{display:none;position:absolute;top:76px;left:0;right:0;padding:20px;background:#0b1322;border-bottom:1px solid var(--line);flex-direction:column;gap:18px}.navlinks.open{display:flex}.nav-cta{display:none}.menu{display:block}h1{letter-spacing:-2.5px}.cert-grid{grid-template-columns:1fr}.project-card{grid-template-columns:1fr}.project-mark{width:65px;height:65px}.contact-box{padding:27px}.hero-meta{gap:14px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+  </style>
+</head>
+<body>
+<div class="ambient"></div>
+<header>
+  <nav class="wrap">
+    <a class="brand" href="#home">SHRINIDHI<span>.</span></a>
+    <div class="navlinks" id="navlinks">
+      <a href="#about">About</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#project">Project</a><a href="#skills">Skills</a>
+    </div>
+    <a class="nav-cta" href="#contact">Let's Connect ↗</a>
+    <button class="menu" id="menu" aria-label="Toggle navigation">☰</button>
+  </nav>
+</header>
+
+<main>
+  <section class="wrap hero" id="home">
+    <div class="reveal">
+      <div class="eyebrow">Computer Science · Coimbatore</div>
+      <h1>Hello, I'm<br><span>Shrinidhi G.</span></h1>
+      <p class="lead">A motivated Computer Science postgraduate with an interest in web development, software security, and building thoughtful digital experiences.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#project">Explore My Work <span>↗</span></a>
+        <a class="btn btn-outline" href="#contact">Get In Touch</a>
+      </div>
+      <div class="hero-meta">
+        <span>⌖ Coimbatore, Tamil Nadu</span>
+        <span>✉ shrinidhi.g2002@gmail.com</span>
+      </div>
+    </div>
+    <div class="hero-card reveal">
+      <div class="orb"></div>
+      <div class="monogram">SG</div>
+      <div class="card-bottom">
+        <small>Portfolio / 2026</small>
+        <h3>Curious mind.<br>Continuous growth.</h3>
+        <p>Learning, creating, and solving problems through technology.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head reveal"><div class="eyebrow">A little about me</div><h2>Driven by curiosity.<br><span style="color:var(--accent)">Focused on solutions.</span></h2></div>
+      <div class="about-grid">
+        <div class="glass reveal"><p>Highly motivated and eager to contribute in a challenging role. I value collaboration, active listening, and practical problem-solving. My academic journey in Computer Science has helped me build a foundation in programming and web technologies, while my project work has introduced me to software security across the development lifecycle.</p></div>
+        <div class="quick-facts reveal">
+          <div class="fact"><strong>M.Sc.</strong><span>Computer Science</span></div>
+          <div class="fact"><strong>4+</strong><span>Certifications / learning milestones</span></div>
+          <div class="fact"><strong>6</strong><span>Technical skills listed</span></div>
+          <div class="fact"><strong>4</strong><span>Professional strengths</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <div class="section-head reveal"><div class="eyebrow">Academic journey</div><h2>Education</h2><p>A foundation built through computer science studies.</p></div>
+      <div class="timeline">
+        <article class="edu-card reveal"><div class="type">Master's Degree</div><h3>M.Sc. Computer Science</h3><p>KG College of Arts and Science<br>Coimbatore</p></article>
+        <article class="edu-card reveal"><div class="type">Bachelor's Degree</div><h3>B.Sc. Computer Science</h3><p>KG College of Arts and Science<br>Coimbatore</p></article>
+        <article class="edu-card reveal"><div class="type">Diploma</div><h3>Computer Science Engineering</h3><p>Ramakrishana Polytechnic College</p></article>
+        <article class="edu-card reveal"><div class="type">SSLC</div><h3>School Education</h3><p>Excel Matriculation Higher Secondary School</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <div class="wrap">
+      <div class="section-head reveal"><div class="eyebrow">Learning never stops</div><h2>Certifications & learning</h2><p>Courses and learning experiences listed in my resume.</p></div>
+      <div class="cert-grid">
+        <article class="cert reveal"><div class="cert-icon">⌘</div><div><h3>Front End Development – HTML</h3><p>Great Learning</p></div></article>
+        <article class="cert reveal"><div class="cert-icon">✦</div><div><h3>Gen AI Study Jam</h3><p>GDG On Campus</p></div></article>
+        <article class="cert reveal"><div class="cert-icon">▣</div><div><h3>Responsive Web Design</h3><p>freeCodeCamp · 2024</p></div></article>
+        <article class="cert reveal"><div class="cert-icon">◎</div><div><h3>400+ Courses in Coursera</h3><p>Organised by KG College of Arts and Science</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="project">
+    <div class="wrap">
+      <div class="section-head reveal"><div class="eyebrow">Selected work</div><h2>Featured project</h2><p>A project focused on making software security a continuous process.</p></div>
+      <article class="project-card reveal">
+        <div><div class="eyebrow">Software security</div><h3>An End-To-End Security Framework for Optimized Software</h3><p>A holistic and proactive approach to securing every stage of the software development lifecycle. It integrates automated security measures from initial design through deployment, with continuous monitoring and rapid response.</p><div class="chips" style="margin-top:20px"><span class="chip">Secure SDLC</span><span class="chip">Automation</span><span class="chip">Continuous Monitoring</span></div></div>
+        <div class="project-mark">⌁</div>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head reveal"><div class="eyebrow">What I bring</div><h2>Skills & strengths</h2><p>A mix of technical knowledge and people skills.</p></div>
+      <div class="skills-layout">
+        <div class="info-card skill-group reveal"><h3>Technical skills</h3><div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Java</span><span class="chip">JavaScript</span><span class="chip">Python</span></div></div>
+        <div class="info-card skill-group reveal"><h3>Professional strengths</h3><div class="chips"><span class="chip">Teamwork</span><span class="chip">Active Listening</span><span class="chip">Time Management</span><span class="chip">Patience</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-box reveal">
+        <div><div class="eyebrow">Have an opportunity?</div><h2>Let's build something<br>meaningful together.</h2><p>I'm open to connecting, learning, and exploring opportunities where I can contribute and grow.</p></div>
+        <div class="contact-links"><a href="mailto:shrinidhi.g2002@gmail.com">✉ &nbsp; shrinidhi.g2002@gmail.com</a><a href="tel:+91984307741">☎ &nbsp; +91 984307741</a><a href="https://www.google.com/maps/search/?api=1&query=Coimbatore%2C+Tamil+Nadu" target="_blank" rel="noopener">⌖ &nbsp; Coimbatore, Tamil Nadu</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><span>© <span id="year"></span> Shrinidhi G. All rights reserved.</span><span>Designed with care · Built as a single HTML file</span></div></footer>
+<script>
+  const menu=document.getElementById('menu'), links=document.getElementById('navlinks');
+  menu.addEventListener('click',()=>links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+  document.getElementById('year').textContent=new Date().getFullYear();
+  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
